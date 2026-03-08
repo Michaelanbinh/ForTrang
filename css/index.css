@@ -1,0 +1,191 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #0c0c2a;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.night {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, rgba(40, 30, 80, 0.8) 0%, var(--dark-color) 70%);
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Floating hearts */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: float-heart 6s ease-in infinite;
+}
+
+@keyframes float-heart {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-100vh) rotate(45deg) scale(1); }
+}
+
+/* Greeting container */
+.greeting-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: greeting-appear 1.5s ease-out;
+}
+
+@keyframes greeting-appear {
+  0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.greeting-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+.greeting-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: icon-bounce 2s ease-in-out infinite;
+}
+
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.1); }
+}
+
+.greeting-title {
+  color: white;
+  font-size: clamp(22px, 6vw, 48px);
+  font-weight: 400;
+  text-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 105, 180, 0.3);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  min-height: 2.8em;
+}
+
+.greeting-from {
+  color: rgba(255, 200, 220, 0.8);
+  font-size: clamp(13px, 3vw, 18px);
+  font-style: italic;
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+  min-height: 1.5em;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.greeting-from.visible {
+  opacity: 1;
+}
+
+.greeting-btn {
+  background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(186, 85, 211, 0.3));
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  color: white;
+  padding: 1em 2.5em;
+  font-size: clamp(14px, 3vw, 18px);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.greeting-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: btn-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes btn-glow {
+  0% { box-shadow: 0 0 15px rgba(255, 105, 180, 0.2), 0 0 30px rgba(186, 85, 211, 0.1); }
+  100% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.4), 0 0 50px rgba(186, 85, 211, 0.2); }
+}
+
+.greeting-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 105, 180, 0.5), rgba(186, 85, 211, 0.5));
+  border-color: rgba(255, 182, 193, 0.7);
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.4), 0 0 60px rgba(186, 85, 211, 0.3);
+}
+
+.btn-sparkle {
+  font-size: 0.9em;
+  animation: sparkle-rotate 3s linear infinite;
+}
+
+@keyframes sparkle-rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Fade out */
+.greeting-container.fade-out {
+  animation: page-fade-out 1s ease forwards;
+}
+
+@keyframes page-fade-out {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
